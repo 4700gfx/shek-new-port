@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# Shekelton Jean, portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio and brand site for Shekelton Jean: full-stack developer with legal and business operations experience.
 
-## Available Scripts
+Built with Next.js (App Router), React, Tailwind CSS 4 and GSAP. Architectural Dark design: Concrete and Limestone palette, Archivo Expanded, Inter and JetBrains Mono, Blueprint grid layout, Crop marks SJ monogram.
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+```
+npm install
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Content
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+All words live in `content/`, so pages never hold copy of their own:
 
-### `npm test`
+- `content/resume.js` is the approved resume (master version) and feeds the Experience, Resume and Skills pages.
+- `content/resume-frontend.js` holds the front-end resume's differences.
+- `content/projects.js` holds the four case studies. Add `image: '/img/work/<file>.webp'` to a project to replace its drawing-sheet graphic with a real screenshot.
+- `content/approach.js` holds the Approach stages and working principles.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Resume PDFs
 
-### `npm run build`
+`public/resume/` holds both PDFs. After changing `content/resume.js`, rebuild them:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+node scripts/export-resume.mjs /tmp/resume.json
+python3 -m pip install reportlab
+python3 scripts/make_resume_pdfs.py /tmp/resume.json public/resume
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Contact form
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The form posts to `/api/contact`, which saves each message to a Supabase table.
 
-### `npm run eject`
+1. In Supabase, run `supabase/migrations/001_contact_messages.sql`. It creates `contact_messages` with row-level security that lets the site add messages but never read them.
+2. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Vercel (Settings, Environment Variables).
+3. For an email on each message, add a Supabase Database Webhook on inserts into `contact_messages`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Until the keys are set, the form tells visitors it isn't connected yet and offers the email address instead.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Motion
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+GSAP drives the grid lines, line-by-line headlines, staggered reveals, count-ups, the experience timeline and parallax. A short panel wipe plays between pages, a monogram loader plays once per visit, and a cursor ring follows the pointer. Everything falls back to no motion under `prefers-reduced-motion`, and cursor and parallax are off on touch screens.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Deploy
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Set `NEXT_PUBLIC_SITE_URL` to the final address so page links, the sitemap and sharing previews use it. Vercel builds `main` to production and other branches to preview links.
