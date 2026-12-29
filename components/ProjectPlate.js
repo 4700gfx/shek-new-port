@@ -1,20 +1,24 @@
-// Drawing-sheet graphic for a project until real screenshots are added.
-export default function ProjectPlate({ project, index, large = false }) {
+// Blueprint sheet for a project, used until real screenshots are added. It shows the name and category only.
+const tones = { limestone: '#d9c9a8', patina: '#8fa89b', ember: '#c4875a', basalt: '#9b9589' };
+
+export default function ProjectPlate({ project, index = 0, size = 'md' }) {
+  const c = tones[project.tone] || tones.limestone;
+  const big = size === 'lg', sm = size === 'sm';
   return (
-    <div className="absolute inset-0" aria-hidden="true">
-      <div className="absolute inset-0" style={{ background:
-        'repeating-linear-gradient(90deg, rgba(217,201,168,.06) 0 1px, transparent 1px 32px), repeating-linear-gradient(0deg, rgba(217,201,168,.06) 0 1px, transparent 1px 32px), linear-gradient(160deg, #24211d, #171513)' }} />
-      <div className="absolute inset-[9%] border border-[color:var(--color-line-strong)]">
-        <div className="absolute left-0 right-0 top-0 h-7 border-b border-[color:var(--color-line-strong)] flex items-center gap-1.5 px-3">
-          <i className="h-1.5 w-1.5 bg-[color:var(--color-line-strong)]" /><i className="h-1.5 w-1.5 bg-[color:var(--color-line-strong)]" /><i className="h-1.5 w-1.5 bg-[color:var(--color-line-strong)]" />
-        </div>
-        <div className="absolute inset-x-[8%] top-[22%]">
-          <p className={`display ${large ? 'text-[clamp(2rem,6vw,4.5rem)]' : 'text-[clamp(1.6rem,3.4vw,2.6rem)]'} text-[color:var(--color-ink)]/90`}>{project.title}</p>
-          <p className="mono mt-2 text-[11px] text-[color:var(--color-accent)]">{project.kind}</p>
-        </div>
-        <div className="absolute bottom-3 left-3 right-3 flex justify-between mono text-[10px] text-[color:var(--color-muted)]">
-          <span>Sheet {String(index + 1).padStart(2, '0')}</span><span>{project.year}</span>
-        </div>
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 plate-bg" />
+      <div className="absolute -right-[20%] -top-[30%] h-[90%] w-[70%] rounded-full blur-3xl" style={{ background: c, opacity: .13 }} />
+      <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 60">
+        <line x1="0" y1="44" x2="100" y2="44" stroke={c} strokeOpacity=".25" strokeWidth=".15" />
+        <line x1="62" y1="0" x2="62" y2="60" stroke={c} strokeOpacity=".2" strokeWidth=".15" />
+        {!sm && <circle cx="62" cy="44" r="9" fill="none" stroke={c} strokeOpacity=".3" strokeWidth=".15" />}
+      </svg>
+      <div className={`absolute ${sm ? 'inset-x-4 top-5' : 'inset-x-[8%] top-[16%]'}`}>
+        <p className="mono text-[10px] sm:text-[11px]" style={{ color: c }}>{String(index + 1).padStart(2, '0')} / {project.category}</p>
+        <p className={`display mt-2 text-[color:var(--color-ink)]/92 ${big ? 'text-[clamp(2.2rem,6vw,5rem)]' : sm ? 'text-[1.3rem]' : 'text-[clamp(1.6rem,3.2vw,2.6rem)]'}`}>{project.title}</p>
+      </div>
+      <div className="absolute bottom-3 left-4 right-4 flex justify-between mono text-[10px] text-[color:var(--color-faint)]">
+        <span>{project.stack[0]}</span><span>{project.year}</span>
       </div>
     </div>
   );

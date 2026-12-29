@@ -4,6 +4,10 @@ Personal portfolio and brand site for Shekelton Jean: full-stack developer with 
 
 Built with Next.js (App Router), React, Tailwind CSS 4 and GSAP. Architectural Dark design: Concrete and Limestone palette, Archivo Expanded, Inter and JetBrains Mono, Blueprint grid layout, Crop marks SJ monogram.
 
+## What still needs confirming
+
+See `content/TO-CONFIRM.md`.
+
 ## Run it
 
 ```
@@ -15,14 +19,14 @@ npm run dev
 
 All words live in `content/`, so pages never hold copy of their own:
 
-- `content/resume.js` is the approved resume (master version) and feeds the Experience, Resume and Skills pages.
+- `content/resume.js, content/experience.js, content/projects.js, content/skills.js` is the approved resume (master version) and feeds the Experience, Resume and Skills pages.
 - `content/resume-frontend.js` holds the front-end resume's differences.
 - `content/projects.js` holds the four case studies. Add `image: '/img/work/<file>.webp'` to a project to replace its drawing-sheet graphic with a real screenshot.
 - `content/approach.js` holds the Approach stages and working principles.
 
 ## Resume PDFs
 
-`public/resume/` holds both PDFs. After changing `content/resume.js`, rebuild them:
+`public/resume/` holds both PDFs. After changing `content/resume.js, content/experience.js, content/projects.js, content/skills.js`, rebuild them:
 
 ```
 node scripts/export-resume.mjs /tmp/resume.json

@@ -15,7 +15,7 @@ const pdfs = [
 export default function Resume() {
   return (
     <>
-      <PageHero index="06" label="Resume" lines={['Resume']} lead="Full-Stack Developer | Legal & Business Operations | React · JavaScript · Node.js · SQL">
+      <PageHero index="06" label="Resume" lines={['Resume.']} lead="Full-Stack Developer | Legal & Business Operations | React · JavaScript · Node.js · SQL">
         <div className="mt-10 flex flex-wrap gap-3" data-reveal data-delay="0.3">
           {pdfs.map((p, i) => <a key={p.href} href={p.href} download className={`btn ${i ? 'btn-secondary' : 'btn-primary'}`}>{p.label}</a>)}
         </div>
@@ -34,7 +34,7 @@ export default function Resume() {
             {roles.map((r) => (
               <article key={r.id} data-reveal>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="display-sm h-3">{r.title}</h3>
+                  <h3 className="display-sm t-3">{r.title}</h3>
                   <span className="mono text-[13px] muted">{r.dates}</span>
                 </div>
                 <p className="mt-1 muted">{r.org}{r.place ? `, ${r.place}` : ''}</p>

@@ -34,7 +34,7 @@ export default function ContactForm({ email }) {
   if (state === 'sent') return (
     <div role="status" className="border border-[color:var(--color-accent)] p-8">
       <p className="idx mb-3">Message received</p>
-      <p className="display-sm h-3">Thanks. Your message is in, and I’ll reply by email.</p>
+      <p className="display-sm t-3">Thanks. Your message is in, and I’ll reply by email.</p>
       <button type="button" className="mt-6 link-u" onClick={() => setState('idle')}>Send another message</button>
     </div>
   );

@@ -11,7 +11,7 @@ export const metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHero index="07" label="Contact" lines={['Let’s talk about', 'the work']}
+      <PageHero index="07" label="Contact" lines={['Let’s talk', 'about the work.']}
         lead="Recruiters, hiring managers and business owners are all welcome. Send a note about a role or a project, and I’ll reply by email." />
       <section className="py-16 sm:py-24">
         <div className="wrap grid gap-14 lg:grid-cols-12">
