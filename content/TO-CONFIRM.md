@@ -13,7 +13,8 @@ This list separates what's confirmed from details that would make the site stron
 - About and Approach pages: written in his voice from his answers; he should read them.
 
 ## Opportunities to add detail (only he can supply these)
-- Screenshots: desktop and phone images for each project (put them in public/img/work/ and set `image` and `mobileImage` in content/projects.js).
+- Screenshots: 4700 GFX and Tate now have desktop, phone and gallery screenshots (captured Dec 31 from their latest code). Shelf's pages are still placeholders in its repo, and the parlay app has no code or screens here, so both still use the blueprint graphic.
+- Tate's screenshots show her photographs: keep them on the preview only until she says yes.
 - Numbers: traffic, leads or speed scores for the 4700 GFX site and Tate's site.
 - State Attorney's Office: the SOP and operational guide he wrote, if it can be described publicly.
 - FOH Worldwide: any retention or volume figures he can share.

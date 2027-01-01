@@ -132,7 +132,8 @@ export default async function CaseStudy({ params }) {
             )}
             {p.gallery && (
               <Block id="screens" n={num('screens')} title="Screens">
-                <ul className="grid gap-6 sm:grid-cols-2">{p.gallery.map((g) => <li key={g.src} className="browser"><div className="relative aspect-[16/10]"><Image src={g.src} alt={g.alt} fill sizes="50vw" className="object-cover object-top" /></div></li>)}</ul>
+                <ul className="grid gap-6 sm:grid-cols-2">{p.gallery.map((g) => <li key={g.src}><figure className="browser"><div className="relative aspect-[16/10]"><Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-top" /></div></figure></li>)}</ul>
+                <p className="mono mt-4 text-[11px] muted">Captured from the project’s latest code in December 2026.</p>
               </Block>
             )}
             <Block id="results" n={num('results')} title="Results">

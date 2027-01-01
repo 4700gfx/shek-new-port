@@ -1,5 +1,5 @@
 // Case studies, from Shekelton's answers and his GitHub repos (Dec 29, 2026).
-// Add `image` (desktop screenshot) and `mobileImage` (phone screenshot) paths under /public/img/work/ when available.
+// Screenshots live in /public/img/work/. Captured Dec 31, 2026 from each project's latest code, built and run locally.
 export const projects = [
   {
     slug: '4700-gfx-studios',
@@ -11,6 +11,13 @@ export const projects = [
     summary: 'My studio’s own site, rebuilt from a new design system into a fourteen-route Next.js app that sells web work to startups and Miami businesses.',
     live: 'https://4700gfx.org',
     repo: 'https://github.com/4700gfx/4700gfx-rebrand-site',
+    image: '/img/work/4700-gfx-home.webp',
+    mobileImage: '/img/work/4700-gfx-home-phone.webp',
+    imageAlt: '4700 GFX Studios home page with the headline Built, not templated',
+    gallery: [
+      { src: '/img/work/4700-gfx-work.webp', alt: '4700 GFX Studios work page: Five builds. Real numbers.' },
+      { src: '/img/work/4700-gfx-pricing.webp', alt: '4700 GFX Studios pricing page: Fixed prices. No surprises.' },
+    ],
     role: 'Founder, designer and developer',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'GSAP', 'Lenis', 'Formspree', 'Vercel'],
     overview: 'A multi-page marketing site for the studio: services, pricing, five client case studies, guides and three ways to start a project. It launched on Dec 27, 2026.',
@@ -40,6 +47,13 @@ export const projects = [
     summary: 'An exhibit-style portfolio for Tate, a photographer, painter and creative from Miami-Dade, designed around her images and built to bring in leads.',
     live: null,
     repo: 'https://github.com/4700gfx/tate-exhibit-website',
+    // Tate's permission to show her work is still to be confirmed before this goes live.
+    image: '/img/work/tate-home.webp',
+    mobileImage: '/img/work/tate-home-phone.webp',
+    imageAlt: 'Tate’s portfolio home section with her headline and a row of black-and-white photographs',
+    gallery: [
+      { src: '/img/work/tate-about.webp', alt: 'The About section of Tate’s site blending into her Works section' },
+    ],
     role: 'Design and development',
     stack: ['React 19', 'Vite', 'Tailwind CSS', 'GSAP', 'Framer Motion', 'Lenis', 'EmailJS'],
     overview: 'A single-page portfolio in five sections: Home, About, Works, Gallery and Contact, with scroll-driven transitions that blend one section into the next.',
